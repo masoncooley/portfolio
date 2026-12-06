@@ -1,4 +1,207 @@
-baseURL = 'https://masoncooley.com/'
-locale = 'en-us'
-title = 'Mason Cooley IT Portfolio'
-theme = 'ananke'
+# hugo.toml: Mason Cooley portfolio (hugo-profile theme)
+# Search this file for "REPLACE" to find every placeholder.
+
+baseURL = "https://masoncooley.com/"
+locale = "en-us"
+title = "Mason Cooley"
+theme = "hugo-profile"
+enableRobotsTXT = true
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # JSON powers the theme's search
+  page = ["HTML", "RSS"]
+
+[pagination]
+  pagerSize = 3
+
+[markup.goldmark.renderer]
+  unsafe = true   # lets the theme render raw HTML inside markdown
+
+[[menus.main]]
+  identifier = "blog"
+  name = "Blog"
+  title = "Blog"
+  url = "/blogs"
+  weight = 1
+
+[params]
+  title = "Mason Cooley's IT Portfolio"
+  description = "Mason Cooley's IT portfolio: networking, systems, and infrastructure projects."
+  favicon = "/favicon.ico"   # REPLACE with your own icon in static/ when you have one
+  useBootstrapCDN = false
+  mathjax = false
+  animate = true
+
+  [params.navbar]
+    align = "ms-auto"
+    brandName = "Mason Cooley"
+    disableSearch = false
+    enableSeparator = false
+
+    [params.navbar.stickyNavBar]
+      enable = true
+      showOnScrollUp = true
+
+    [params.navbar.menus]
+      disableAbout = false
+      disableExperience = true      # set to false when you enable Experience below
+      disableEducation = false
+      disableProjects = false
+      disableAchievements = true
+      disableContact = false
+
+  # ---------- Hero ----------
+  [params.hero]
+    enable = true
+    intro = "Hi, my name is"
+    title = "Mason."
+    subtitle = "I build and document infrastructure labs."
+    content = "Computer science student interested in systems, networking, and infrastructure. I build hands-on labs, from segmented enterprise networks to a Proxmox and OPNsense homelab, and write up what I learn along the way."
+    image = "/carbon(1).svg"   # optional: put your own image in static/images/
+
+    [params.hero.bottomImage]
+      enable = true
+
+    [params.hero.button]
+      enable = true
+      name = "Resume"
+      url = "/resume.pdf"   # REPLACE: put your resume PDF at static/resume.pdf
+      download = true
+      newPage = false
+
+    [[params.hero.socialLinks.fontAwesomeIcons]]
+      icon = "fab fa-github"
+      url = "https://github.com/masoncooley"
+
+    [[params.hero.socialLinks.fontAwesomeIcons]]
+      icon = "fab fa-linkedin"
+      url = "https://www.linkedin.com/in/mason-cooley-/"
+
+  # ---------- About ----------
+  [params.about]
+    enable = true
+    title = "About Me"
+    image = "/headshot.jpeg"   # optional: put your own photo in static/images/
+    content = """
+I'm a computer science student interested in systems, networking, and infrastructure. I like understanding how things work from the wire up, and the best way I've found to do that is to build them myself.
+
+Most of what I learn goes into hands-on labs: a segmented enterprise network in Packet Tracer, an Active Directory environment, and a Proxmox homelab running an OPNsense firewall. I document each one so I can explain not just what I built, but why. I also have professional experience managing iPads with MDM.
+"""
+
+    [params.about.skills]
+      enable = true
+      title = "Here are a few technologies I've been working with recently:"
+      items = [
+        "Cisco Packet Tracer",
+        "VLANs, OSPF, ACLs",
+        "Active Directory",
+        "Proxmox",
+        "OPNsense",
+        "Linux",
+        "Docker",
+        "iPad MDM",
+      ]
+
+  # ---------- Experience (hidden for now) ----------
+  [params.experience]
+    enable = false
+
+  # ---------- Education ----------
+  [params.education]
+    enable = true
+    index = false
+
+    [[params.education.items]]
+      title = "B.S. in Computer Science"
+      date = "2026 - 2028"
+
+      [params.education.items.school]
+        name = "University of Mississippi"
+        url = "https://olemiss.edu"
+
+    [[params.education.items]]
+      title = "A.A. in Computer Science"
+      date = "2024 - 2026"
+
+      [params.education.items.school]
+        name = "Hinds Community College"
+        url = "https://hindscc.edu"
+
+  # ---------- Achievements (hidden) ----------
+  [params.achievements]
+    enable = false
+
+  # ---------- Projects ----------
+  [params.projects]
+    enable = true
+
+    [[params.projects.items]]
+      title = "Enterprise Network Infrastructure Lab"
+      content = "A segmented enterprise network designed in Cisco Packet Tracer: VLANs and trunking, inter-VLAN routing, DHCP and DNS, OSPF, ACLs, SSH, and port security across a main office and a branch."
+      badges = ["Cisco", "Packet Tracer", "VLANs", "OSPF", "ACLs"]
+      # image = "/images/projects/network-lab.png"
+
+      [[params.projects.items.links]]
+        icon = "fab fa-github"
+        url = "https://github.com/masoncooley/active-directory-lab-2026"
+
+    [[params.projects.items]]
+      title = "Active Directory Lab"
+      content = "A hands-on Active Directory environment built to practice domain services and administration, documented step by step."
+      badges = ["Active Directory", "Windows Server"]
+      # image = "/images/projects/ad-lab.png"
+
+      [[params.projects.items.links]]
+        icon = "fab fa-github"
+        url = "https://github.com/masoncooley/enterprise-network-lab-2026"
+
+    [[params.projects.items]]
+      title = "Proxmox and OPNsense Homelab"
+      content = "An OPNsense firewall running as a VM on a Proxmox host, with the WAN network card passed through using PCI passthrough."
+      badges = ["Proxmox", "OPNsense", "Virtualization"]
+      # image = "/images/projects/homelab.png"
+
+    [[params.projects.items]]
+      title = "This Website"
+      content = "The site you're looking at: a Hugo static site served by Caddy in Docker on a VPS behind Cloudflare, with the whole setup documented in the blog."
+      badges = ["Hugo", "Caddy", "Docker", "Cloudflare"]
+
+      [[params.projects.items.links]]
+        icon = "fab fa-github"
+        url = "https://github.com/masoncooley/portfolio"
+
+  # ---------- Contact ----------
+  [params.contact]
+    enable = true
+    content = "I'm looking for internships in systems, networking, and infrastructure. If you have a question, an opportunity, or just want to say hi, my inbox is open."
+    btnName = "Mail me"
+    btnLink = "mailto:mason@masoncooley.com"
+
+  # ---------- Footer ----------
+  [params.footer.recentPosts]
+    path = "blogs"
+    count = 3
+    title = "Recent Posts"
+    enable = true
+    disableFeaturedImage = false
+
+  [params.footer.socialNetworks]
+    github = "https://github.com/masoncooley/"
+    linkedin = "https://www.linkedin.com/in/mason-cooley-/"
+
+  # ---------- List and single pages ----------
+  [params.listPages]
+    disableFeaturedImage = false
+
+  [params.singlePages]
+    socialShare = false
+
+    [params.singlePages.readTime]
+      enable = true
+      content = "min read"
+
+    [params.singlePages.scrollprogress]
+      enable = true
+
+    [params.singlePages.tags]
+      openInNewTab = true
