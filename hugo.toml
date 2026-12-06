@@ -18,10 +18,10 @@ enableRobotsTXT = true
   unsafe = true   # lets the theme render raw HTML inside markdown
 
 [[menus.main]]
-  identifier = "blog"
-  name = "Blog"
-  title = "Blog"
-  url = "/blogs"
+  identifier = "write-ups"
+  name = "Write-ups"
+  title = "Write-ups"
+  url = "/write-ups"
   weight = 1
 
 [params]
