@@ -40,7 +40,7 @@ enableRobotsTXT = true
 
     [params.navbar.stickyNavBar]
       enable = true
-      showOnScrollUp = true
+      showOnScrollUp = false
 
     [params.navbar.menus]
       disableAbout = false
@@ -139,7 +139,7 @@ Most of what I learn goes into hands-on labs: a segmented enterprise network in 
       title = "Enterprise Network Infrastructure Lab"
       content = "A segmented enterprise network designed in Cisco Packet Tracer: VLANs and trunking, inter-VLAN routing, DHCP and DNS, OSPF, ACLs, SSH, and port security across a main office and a branch."
       badges = ["Cisco", "Packet Tracer", "VLANs", "OSPF", "ACLs"]
-      # image = "/images/projects/network-lab.png"
+      image = "/images/network_topology_diagram.png"
 
       [[params.projects.items.links]]
         icon = "fab fa-github"
@@ -149,7 +149,7 @@ Most of what I learn goes into hands-on labs: a segmented enterprise network in 
       title = "Active Directory Lab"
       content = "A hands-on Active Directory environment built to practice domain services and administration, documented step by step."
       badges = ["Active Directory", "Windows Server"]
-      # image = "/images/projects/ad-lab.png"
+      image = "/images/active_directory_logo.png"
 
       [[params.projects.items.links]]
         icon = "fab fa-github"
@@ -159,12 +159,13 @@ Most of what I learn goes into hands-on labs: a segmented enterprise network in 
       title = "Proxmox and OPNsense Homelab"
       content = "An OPNsense firewall running as a VM on a Proxmox host, with the WAN network card passed through using PCI passthrough."
       badges = ["Proxmox", "OPNsense", "Virtualization"]
-      # image = "/images/projects/homelab.png"
+      image = "/images/homelab.svg"
 
     [[params.projects.items]]
       title = "This Website"
       content = "The site you're looking at: a Hugo static site served by Caddy in Docker on a VPS behind Cloudflare, with the whole setup documented in the blog."
       badges = ["Hugo", "Caddy", "Docker", "Cloudflare"]
+      image = "/images/hugo.png"
 
       [[params.projects.items.links]]
         icon = "fab fa-github"
@@ -174,7 +175,7 @@ Most of what I learn goes into hands-on labs: a segmented enterprise network in 
   [params.contact]
     enable = true
     content = "I'm looking for internships in systems, networking, and infrastructure. If you have a question, an opportunity, or just want to say hi, my inbox is open."
-    btnName = "Mail me"
+    btnName = "Email me :)"
     btnLink = "mailto:mason@masoncooley.com"
 
   # ---------- Footer ----------
