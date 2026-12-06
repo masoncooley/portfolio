@@ -1,0 +1,5 @@
+baseURL = 'https://masoncooley.com/'
+locale = 'en-us'
+title = 'Mason Cooley IT Portfolio'
+theme = 'ananke'
+# publishDir = '/var/www/portfolio'
