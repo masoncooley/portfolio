@@ -12,7 +12,7 @@ I wanted my portfolio to be more than a page of links, so I built it the way I'd
 - **Caddy** (running in Docker) to serve the site
 - **Vultr VPS** (1 vCPU, 2 GiB RAM) as the host
 - **Cloudflare** for DNS and security rules
-- **Git/GitHub** for version control and deployment
+- **Git/GitHub** for version control, with **GitHub Actions** building the site
 
 ## Installing Hugo
 
@@ -58,8 +58,6 @@ cd portfolio
 git init
 ```
 
-INSERT IMAGE OF SUCCESSFUL `new project` OUTPUT
-
 I started with the Ananke theme from the quick start guide, mostly to confirm the whole pipeline worked before spending time on design. Themes are added as Git submodules:
 
 ```bash
@@ -67,13 +65,29 @@ git submodule add https://github.com/gohugo-ananke/ananke themes/ananke
 echo "theme = 'ananke'" >> hugo.toml
 ```
 
-Once everything was working end to end, I switched to **hugo-profile**, which is much better suited to a portfolio.
+Once everything was working end to end, I switched to **hugo-profile**. I found Ananke bland and featureless, while hugo-profile looks great right out of the box and is much better suited to a portfolio.
 
-> TODO: Why you picked hugo-profile (1-2 sentences), how you installed it (submodule?), and a few notes on configuring `hugo.toml` (name, about, experience, projects sections).
+![Example site page](/images/portfolio-writeup/exampleSite_hugo-profile.png)
 
-> I found the design of the Ananke theme to be bland and featureless, whereas hugo-profile looks appealing to my eyes right out of the box.
+First, I removed the Ananke theme:
 
-INSERT IMAGE OF FINAL THEME
+```bash
+git submodule deinit -f themes/ananke
+git rm -f themes/ananke
+rm -rf .git/modules/themes/ananke
+```
+
+Installing hugo-profile:
+```bash 
+git submodule add https://github.com/gurusabarish/hugo-profile.git themes/hugo-profile
+```
+
+To get a home page that looked like the example but was personalized to me, I gave the example site's `hugo.yaml` to Claude and had it rebuild the config as a `hugo.toml` instead of YAML
+
+From there, I just had to tweak certain attributes myself like adding in my Education details and images.
+
+Finally, I changed the theme in `hugo.toml` to `hugo-profile`.
+
 
 ## Serving the Site with Caddy
 
@@ -102,7 +116,6 @@ masoncooley.com {
 		Permissions-Policy "geolocation=(), microphone=(), camera=()"
 		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
 		-Server
-
 	}
 
 	handle_errors {
@@ -111,6 +124,8 @@ masoncooley.com {
 	}
 }
 ```
+
+(The `script-src` directive in the CSP was added later, after I switched to hugo-profile.)
 
 Caddy's [recommended `compose.yaml`](https://caddyserver.com/docs/running#docker-compose) has this volume mapping (***which I also change in a section below***):
 
@@ -122,7 +137,7 @@ volumes:
 
 In Cloudflare, I created a CNAME record for `masoncooley.com` pointing at Caddy.
 
-INSERT DNS IMAGE
+![Cloudflare DNS Entry](/images/portfolio-writeup/cloudflare_portfolio_cname_to_caddy.png)
 
 ## Troubleshooting: 525 and 404 Errors
 
@@ -130,7 +145,8 @@ I assumed I could run `hugo build` and the site would just work. I was wrong. Th
 
 **Problem 1: Cloudflare 525 (SSL handshake failed)**
 
-INSERT ERROR 525 IMAGE
+<img src="/images/portfolio-writeup/cloudflare_error525.png" alt="525 Error Page" width="500"/>
+<br><br>
 
 I searched the Caddy logs for my domain:
 
@@ -176,9 +192,9 @@ And the corrected line in the Caddyfile:
 root * /srv/portfolio
 ```
 
-After that, the site loaded.
+After that, the site loaded (***Note: this was pre-theme change to hugo-profile***).
 
-INSERT IMAGE OF HOME PAGE
+![Successful display of portfolio](/images/portfolio-writeup/successful_homepage.png)
 
 ## Hugo Migration to Local Machine 
 
@@ -189,7 +205,7 @@ After getting this far setting everything up on the VPS, I realized I could make
 - No need to edit any `.md` files over SSH, everything can stay local
 - GitHub SSH credentials can stay on my PC instead of the VPS
 
-First, I installed Hugo on my local machine (after checking that the dnf version >v0.158.0):
+First, I installed Hugo on my local machine (after checking that the dnf version is v0.158.0 or newer):
 ```bash
 sudo dnf info hugo
 sudo dnf install hugo
@@ -197,10 +213,10 @@ sudo dnf install hugo
 
 Copy project files over from the VPS:
 ```bash 
-rsync -av --exclude public --exclude resources root@bert:~/portfolio/ ./
+rsync -av --exclude public --exclude resources user@VPS-SERVER:~/portfolio/ ./
 ```
 
-Delete publishDir from `hugo.toml`.
+Delete `publishDir` from `hugo.toml`, since the build output now comes from GitHub Actions instead of this machine.
 
 Check that everything works:
 ```bash 
@@ -217,11 +233,6 @@ git submodule add --force https://github.com/gohugo-ananke/ananke themes/ananke
 
 ## Version Control and Automated Deployment
 
-> TODO: This section covers the new work. Fill in what you actually set up. A suggested outline:
->
-> - **Repo setup:** creating the GitHub repo, pushing the project, and how you handled the theme submodule
-> - **Deploy workflow:** what the GitHub Action does on push (build with Hugo, then deliver to the VPS) and how it connects to the server (SSH key, deploy user, secrets)
-
 ### GitHub Setup
 
 To start, I set up my local Git config:
@@ -234,13 +245,13 @@ git config --global init.defaultBranch main
 
 Create a new SSH key to use with GitHub:
 ```bash
-ssh-keygen -t ed25519 -C "bobdora"
-cat .ssh/id_ed25519.pub
+ssh-keygen -t ed25519 -C "mason-desktop"
+cat ~/.ssh/id_ed25519.pub
 ```
 
 Add the `cat` output into GitHub at *Settings → SSH and GPG keys → New SSH key* and test the key:
 ```bash
-ssh -T git@github.com`
+ssh -T git@github.com
 ```
 
 I created a new GitHub repo at `masoncooley/portfolio` with README, .gitignore, and license **unchecked**
@@ -334,13 +345,15 @@ Make a new directory for `deploy` branch files to be stored:
 sudo mkdir -p /opt/portfolio-deploy
 ```
 
-And make sure only the `deploy` user can access the necessary directories:
+And give the `deploy` user ownership of the directories it needs to write to:
 ```bash 
 sudo chown deploy:deploy /opt/portfolio-deploy
 sudo chown -R deploy:deploy /var/www/portfolio
 ```
 
 ### Git Pull Script & Cronjob
+
+I chose a pull-based deploy on purpose: the VPS fetches the built site from a public repo, so GitHub never holds SSH keys or other credentials for my server, and a compromised GitHub account can't be used to log in to it.
 
 Create a script (`/usr/local/bin/portfolio-pull.sh`) to pull files from the public repo:
 ```bash 
@@ -377,9 +390,9 @@ ls /var/www/portfolio
 ```
 
 My built site files appear after the `ls` and I can even go to my public domain and see them:
-INSERT PIC HERE 
+![Successful display of public portfolio](/images/portfolio-writeup/new_portfolio_homepage.png)
 
-Create a scheduled cronjob as the `deploy` user to execute the pull script every 2 mins:
+Create a scheduled cronjob as the `deploy` user to execute the pull script every 2 mins, so changes go live within a couple of minutes of a push:
 ```bash 
 sudo -u deploy crontab -e
 ```
@@ -389,11 +402,15 @@ sudo -u deploy crontab -e
 ```
 `flock` prevents overlapping runs and the log output will help while debugging
 
-> - **Security:** how you limited the deploy credentials
-> - **Result:** pushing a commit now updates the live site, with no manual SSH or `hugo build` needed
+Here's the entire workflow from edit to published changes:
 
-INSERT IMAGE OF WORKFLOW RUN
+<video controls preload="metadata" width="100%">
+  <source src="/videos/github_action_demo.mp4" type="video/mp4">
+  Your browser doesn't support embedded video.
+</video>
 
+And you can see the change reflected on the public website:
+![Successful GitHub Action Test](/images/portfolio-writeup/successful_gh_action_test.png)
 
 
 ## What I Learned
@@ -405,6 +422,8 @@ INSERT IMAGE OF WORKFLOW RUN
 
 ## What's Next
 
-> TODO: Add 1-3 planned improvements (more project write-ups, resume page, etc.)
+- Write-ups for my other projects 
+- Pages to highlight parts of my homelab 
+- Continue to tweak the appearance of the portfolio
 
-test for video
+
