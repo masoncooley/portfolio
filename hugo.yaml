@@ -30,7 +30,7 @@ params:
   title: "Mason Cooley's IT Portfolio"
   description: "Mason Cooley's IT portfolio: networking, systems, and infrastructure projects."
   favicon: "/favicon.ico"   # REPLACE with your own icon in static/ when you have one
-  useBootstrapCDN: true
+  useBootstrapCDN: false
   mathjax: false
   animate: true
 
