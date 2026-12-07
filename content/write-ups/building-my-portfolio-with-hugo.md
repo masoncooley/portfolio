@@ -2,6 +2,7 @@
 date = '2026-12-05T23:15:43Z'
 draft = false
 title = 'Building and Self-Hosting My Portfolio with Hugo'
+summary = 'How I built and self-hosted my portfolio with Hugo, Caddy, and Docker on a Vultr VPS, including the 525 and 404 errors I debugged and a GitHub Actions pipeline that deploys every push.'
 +++
 
 I wanted my portfolio to be more than a page of links, so I built it the way I'd build any other piece of infrastructure: self-hosted, documented, and automated. This post covers how I set it up, what broke along the way, and how I fixed it.

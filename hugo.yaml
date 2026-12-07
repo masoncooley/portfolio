@@ -29,7 +29,7 @@ menus:
 params:
   title: "Mason Cooley's IT Portfolio"
   description: "Mason Cooley's IT portfolio: networking, systems, and infrastructure projects."
-  favicon: "/favicon.ico"   # REPLACE with your own icon in static/ when you have one
+  favicon: "/favicon.ico"
   useBootstrapCDN: false
   mathjax: false
   animate: true
@@ -45,10 +45,10 @@ params:
     menus:
       disableAbout: false
       disableExperience: false
-      disableEducation: false
       disableProjects: false
-      disableAchievements: true
+      disableEducation: false
       disableContact: false
+      disableAchievements: true
 
   color:
     textColor: "#1E2530"
@@ -73,13 +73,13 @@ params:
     title: "Mason."
     subtitle: "I build and document infrastructure labs."
     content: "Computer science student interested in systems, networking, and infrastructure. I build hands-on labs, from segmented enterprise networks to a Proxmox and OPNsense homelab, and write up what I learn along the way."
-    image: "/carbon(1).svg"   # optional: put your own image in static/images/
+    image: "/carbon(1).svg"   
     bottomImage:
       enable: true
     button:
       enable: true
       name: "Resume"
-      url: "/resume.pdf"   # REPLACE: put your resume PDF at static/resume.pdf
+      url: "/resume.pdf"
       download: false
       newPage: true
     socialLinks:
@@ -111,6 +111,7 @@ params:
         - "Docker"
         - "iPad MDM"
 
+
   # ---------- Experience ----------
   experience:
     enable: true
@@ -125,30 +126,6 @@ params:
               - Diagnosed and resolved hardware, software, and network issues across Windows endpoints and mobile devices.
               - Administered 120+ iPads through SimpleMDM and Apple Business Manager, managing device enrollment, OS updates, and user account configuration.
               - Provisioned user accounts in Microsoft 365 and Microsoft Entra ID and coordinated with parent-company IT to implement single sign-on (SSO).
-
-  # ---------- Education ----------
-  education:
-    enable: true
-    index: false
-    items:
-      - title: "B.S. in Computer Science"
-        date: "2026 - 2028"
-        school:
-          name: "University of Mississippi"
-          url: "https://olemiss.edu"
-        GPA: "4.0"
-        # Content: 
-      - title: "A.A. in Computer Science"
-        date: "2024 - 2026"
-        school:
-          name: "Hinds Community College"
-          url: "https://hindscc.edu"
-        GPA: "3.95"
-        # Content: 
-
-  # ---------- Achievements (hidden) ----------
-  achievements:
-    enable: false
 
   # ---------- Projects ----------
   projects:
@@ -175,13 +152,42 @@ params:
         badges: ["Proxmox", "OPNsense", "Virtualization"]
         image: "/images/homelab.svg"
 
-      - title: "This Website"
+      - title: "Portfolio Website"
         content: "The site you're looking at: a Hugo static site served by Caddy in Docker on a VPS behind Cloudflare, with the whole setup documented in the blog."
         badges: ["Hugo", "Caddy", "Docker", "Cloudflare"]
-        image: "/images/hugo.png"
+        image: "/images/portfolio_homepage_preview.png"
+        featured:
+          name: "Write-up"
+          link: "/write-ups/building-my-portfolio-with-hugo"
         links:
           - icon: "fab fa-github"
             url: "https://github.com/masoncooley/portfolio"
+
+
+  # ---------- Education ----------
+  education:
+    enable: true
+    index: false
+    items:
+      - title: "B.S. in Computer Science"
+        date: "2026 - 2028"
+        school:
+          name: "University of Mississippi"
+          url: "https://olemiss.edu"
+        GPA: "4.0"
+        # Content: 
+      - title: "A.A. in Computer Science"
+        date: "2024 - 2026"
+        school:
+          name: "Hinds Community College"
+          url: "https://hindscc.edu"
+        GPA: "3.95"
+        # Content: 
+
+  # ---------- Achievements (hidden) ----------
+  achievements:
+    enable: false
+
 
   # ---------- Contact ----------
   contact:
@@ -193,7 +199,7 @@ params:
   # ---------- Footer ----------
   footer:
     recentPosts:
-      path: "blogs"
+      path: "write-ups"
       count: 3
       title: "Recent Posts"
       enable: true
