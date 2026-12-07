@@ -1,5 +1,4 @@
 # hugo.toml: Mason Cooley portfolio (hugo-profile theme)
-# Search this file for "REPLACE" to find every placeholder.
 
 baseURL = "https://masoncooley.com/"
 locale = "en-us"
@@ -92,19 +91,19 @@ Most of what I learn goes into hands-on labs: a segmented enterprise network in 
       enable = true
       title = "Here are a few technologies I've been working with recently:"
       items = [
+        "Linux",
+        "OPNsense",
         "Cisco Packet Tracer",
         "VLANs, OSPF, ACLs",
         "Active Directory",
         "Proxmox",
-        "OPNsense",
-        "Linux",
         "Docker",
         "iPad MDM",
       ]
 
   # ---------- Experience (hidden for now) ----------
   [params.experience]
-    enable = false
+    enable = true 
 
   # ---------- Education ----------
   [params.education]
