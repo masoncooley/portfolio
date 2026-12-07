@@ -43,7 +43,7 @@ enableRobotsTXT = true
 
     [params.navbar.menus]
       disableAbout = false
-      disableExperience = true      # set to false when you enable Experience below
+      disableExperience = false
       disableEducation = false
       disableProjects = false
       disableAchievements = true
@@ -101,9 +101,15 @@ Most of what I learn goes into hands-on labs: a segmented enterprise network in 
         "iPad MDM",
       ]
 
-  # ---------- Experience (hidden for now) ----------
+  # ---------- Experience ----------
   [params.experience]
-    enable = true 
+    enable = true
+
+    [[params.experience.items]]
+      job = "IT & MDM Technician"
+      company = "Environment Masters"
+      date = "Apr 2025 - Aug 2026"
+      content = "Job details"
 
   # ---------- Education ----------
   [params.education]
