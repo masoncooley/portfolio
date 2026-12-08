@@ -29,7 +29,7 @@ menus:
 params:
   title: "Mason Cooley's IT Portfolio"
   description: "Mason Cooley's IT portfolio: networking, systems, and infrastructure projects."
-  favicon: "/favicon.ico"
+  favicon: "/images/favicon.ico"
   useBootstrapCDN: false
   mathjax: false
   animate: true
@@ -71,9 +71,9 @@ params:
     enable: true
     intro: "Hi, my name is"
     title: "Mason."
-    subtitle: "I build and document infrastructure labs."
+    subtitle: "CS student and aspiring systems engineer who builds, breaks, and documents infrastructure."
     content: "Computer science student interested in systems, networking, and infrastructure. I build hands-on labs, from segmented enterprise networks to a Proxmox and OPNsense homelab, and write up what I learn along the way."
-    image: "/carbon(1).svg"   
+    image: "/images/assetManager_code_snippet.svg"   
     bottomImage:
       enable: true
     button:
@@ -93,7 +93,7 @@ params:
   about:
     enable: true
     title: "About Me"
-    image: "/headshot.jpeg"   # optional: put your own photo in static/images/
+    image: "/images/headshot.jpeg"   # optional: put your own photo in static/images/
     content: |
       I'm a computer science student interested in systems, networking, and infrastructure. I like understanding how things work from the wire up, and the best way I've found to do that is to build them myself.
 
