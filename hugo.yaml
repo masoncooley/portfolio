@@ -71,7 +71,7 @@ params:
     enable: true
     intro: "Hi, my name is"
     title: "Mason."
-    subtitle: "CS student and aspiring systems engineer who builds, breaks, and documents infrastructure."
+    subtitle: "I like to build, break, and document infrastructure."
     content: "Computer science student interested in systems, networking, and infrastructure. I build hands-on labs, from segmented enterprise networks to a Proxmox and OPNsense homelab, and write up what I learn along the way."
     image: "/images/assetManager_code_snippet.svg"   
     bottomImage:
