@@ -103,13 +103,13 @@ params:
       title: "Here are a few technologies I've been working with recently:"
       items:
         - "Linux"
+        - "MariaDB / SQL"
         - "OPNsense"
         - "Cisco Packet Tracer"
         - "VLANs, OSPF, ACLs"
         - "Active Directory"
         - "Proxmox"
         - "Docker"
-        - "iPad MDM"
 
 
   # ---------- Experience ----------
@@ -137,7 +137,7 @@ params:
         image: "/images/network_topology_diagram.png"
         links:
           - icon: "fab fa-github"
-            url: "https://github.com/masoncooley/active-directory-lab-2026"
+            url: "https://github.com/masoncooley/enterprise-network-lab-2026"
 
       - title: "Active Directory Lab"
         content: "A hands-on Active Directory environment built to practice domain services and administration, documented step by step."
@@ -145,7 +145,7 @@ params:
         image: "/images/active_directory_logo.png"
         links:
           - icon: "fab fa-github"
-            url: "https://github.com/masoncooley/enterprise-network-lab-2026"
+            url: "https://github.com/masoncooley/active-directory-lab-2026"
 
       - title: "Proxmox and OPNsense Homelab"
         content: "An OPNsense firewall running as a VM on a Proxmox host, with the WAN network card passed through using PCI passthrough."
@@ -174,14 +174,14 @@ params:
         school:
           name: "University of Mississippi"
           url: "https://olemiss.edu"
-        GPA: "4.0"
+       # GPA: "4.0"
         # Content: 
       - title: "A.A. in Computer Science"
         date: "2024 - 2026"
         school:
           name: "Hinds Community College"
           url: "https://hindscc.edu"
-        GPA: "3.95"
+        GPA: "4.0"
         # Content: 
 
   # ---------- Achievements (hidden) ----------

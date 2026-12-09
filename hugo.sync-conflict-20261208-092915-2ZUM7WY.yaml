@@ -1,0 +1,223 @@
+# hugo.yaml: Mason Cooley portfolio (hugo-profile theme)
+
+baseURL: "https://masoncooley.com/"
+locale: "en-us"
+title: "Mason Cooley"
+theme: "hugo-profile"
+enableRobotsTXT: true
+
+outputs:
+  home: ["HTML", "RSS", "JSON"]   # JSON powers the theme's search
+  page: ["HTML", "RSS"]
+
+pagination:
+  pagerSize: 3
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true   # lets the theme render raw HTML inside markdown
+
+menus:
+  main:
+    - identifier: "write-ups"
+      name: "Write-ups"
+      title: "Write-ups"
+      url: "/write-ups"
+      weight: 1
+
+params:
+  title: "Mason Cooley's IT Portfolio"
+  description: "Mason Cooley's IT portfolio: networking, systems, and infrastructure projects."
+  favicon: "/favicon.ico"
+  useBootstrapCDN: false
+  mathjax: false
+  animate: true
+
+  navbar:
+    align: "ms-auto"
+    brandName: "Mason Cooley"
+    disableSearch: false
+    enableSeparator: false
+    stickyNavBar:
+      enable: true
+      showOnScrollUp: false
+    menus:
+      disableAbout: false
+      disableExperience: false
+      disableProjects: false
+      disableEducation: false
+      disableContact: false
+      disableAchievements: true
+
+  color:
+    textColor: "#1E2530"
+    secondaryTextColor: "#5B6573"
+    backgroundColor: "#F7F8FA"
+    secondaryBackgroundColor: "#FFFFFF"
+    primaryColor: "#15803D"
+    secondaryColor: "#EAF0F3"
+
+    darkmode:
+      textColor: "#E6EAF0"
+      secondaryTextColor: "#9AA4B2"
+      backgroundColor: "#0F1318"
+      secondaryBackgroundColor: "#171C23"
+      primaryColor: "#4ADE80"
+      secondaryColor: "#1C232C"
+
+  # ---------- Hero ----------
+  hero:
+    enable: true
+    intro: "Hi, my name is"
+    title: "Mason."
+    subtitle: "I build and document infrastructure labs."
+    content: "Computer science student interested in systems, networking, and infrastructure. I build hands-on labs, from segmented enterprise networks to a Proxmox and OPNsense homelab, and write up what I learn along the way."
+    image: "/carbon(1).svg"   
+    bottomImage:
+      enable: true
+    button:
+      enable: true
+      name: "Resume"
+      url: "/resume.pdf"
+      download: false
+      newPage: true
+    socialLinks:
+      fontAwesomeIcons:
+        - icon: "fab fa-github"
+          url: "https://github.com/masoncooley"
+        - icon: "fab fa-linkedin"
+          url: "https://www.linkedin.com/in/mason-cooley-/"
+
+  # ---------- About ----------
+  about:
+    enable: true
+    title: "About Me"
+    image: "/headshot.jpeg"   # optional: put your own photo in static/images/
+    content: |
+      I'm a computer science student interested in systems, networking, and infrastructure. I like understanding how things work from the wire up, and the best way I've found to do that is to build them myself.
+
+      Most of what I learn goes into hands-on labs: a segmented enterprise network in Packet Tracer, an Active Directory environment, and a Proxmox homelab running an OPNsense firewall. I document each one so I can explain not just what I built, but why. I also have professional experience managing iPads with MDM.
+    skills:
+      enable: true
+      title: "Here are a few technologies I've been working with recently:"
+      items:
+        - "Linux"
+        - "OPNsense"
+        - "Cisco Packet Tracer"
+        - "VLANs, OSPF, ACLs"
+        - "Active Directory"
+        - "Proxmox"
+        - "Docker"
+        - "iPad MDM"
+
+
+  # ---------- Experience ----------
+  experience:
+    enable: true
+    items:
+      - company: "Environment Masters"
+        companyUrl: "https://environmentmasters.com"
+        jobs:
+          - name: "IT & MDM Technician"
+            date: "Apr 2025 - Aug 2026"
+            content: |
+              - Installed, configured, and supported 100+ Windows 10/11 endpoints, including software deployment, system updates, and Active Directory domain joining.
+              - Diagnosed and resolved hardware, software, and network issues across Windows endpoints and mobile devices.
+              - Administered 120+ iPads through SimpleMDM and Apple Business Manager, managing device enrollment, OS updates, and user account configuration.
+              - Provisioned user accounts in Microsoft 365 and Microsoft Entra ID and coordinated with parent-company IT to implement single sign-on (SSO).
+
+  # ---------- Projects ----------
+  projects:
+    enable: true
+    items:
+      - title: "Enterprise Network Infrastructure Lab"
+        content: "A segmented enterprise network designed in Cisco Packet Tracer: VLANs and trunking, inter-VLAN routing, DHCP and DNS, OSPF, ACLs, SSH, and port security across a main office and a branch."
+        badges: ["Cisco", "Packet Tracer", "VLANs", "OSPF", "ACLs"]
+        image: "/images/network_topology_diagram.png"
+        links:
+          - icon: "fab fa-github"
+            url: "https://github.com/masoncooley/active-directory-lab-2026"
+
+      - title: "Active Directory Lab"
+        content: "A hands-on Active Directory environment built to practice domain services and administration, documented step by step."
+        badges: ["Active Directory", "Windows Server"]
+        image: "/images/active_directory_logo.png"
+        links:
+          - icon: "fab fa-github"
+            url: "https://github.com/masoncooley/enterprise-network-lab-2026"
+
+      - title: "Proxmox and OPNsense Homelab"
+        content: "An OPNsense firewall running as a VM on a Proxmox host, with the WAN network card passed through using PCI passthrough."
+        badges: ["Proxmox", "OPNsense", "Virtualization"]
+        image: "/images/homelab.svg"
+
+      - title: "Portfolio Website"
+        content: "The site you're looking at: a Hugo static site served by Caddy in Docker on a VPS behind Cloudflare, with the whole setup documented in the blog."
+        badges: ["Hugo", "Caddy", "Docker", "Cloudflare"]
+        image: "/images/portfolio_homepage_preview.png"
+        featured:
+          name: "Write-up"
+          link: "/write-ups/building-my-portfolio-with-hugo"
+        links:
+          - icon: "fab fa-github"
+            url: "https://github.com/masoncooley/portfolio"
+
+
+  # ---------- Education ----------
+  education:
+    enable: true
+    index: false
+    items:
+      - title: "B.S. in Computer Science"
+        date: "2026 - 2028"
+        school:
+          name: "University of Mississippi"
+          url: "https://olemiss.edu"
+        GPA: "4.0"
+        # Content: 
+      - title: "A.A. in Computer Science"
+        date: "2024 - 2026"
+        school:
+          name: "Hinds Community College"
+          url: "https://hindscc.edu"
+        GPA: "3.95"
+        # Content: 
+
+  # ---------- Achievements (hidden) ----------
+  achievements:
+    enable: false
+
+
+  # ---------- Contact ----------
+  contact:
+    enable: true
+    content: "I'm looking for internships in systems, networking, and infrastructure. If you have a question, an opportunity, or just want to say hi, my inbox is open."
+    btnName: "Email me :)"
+    btnLink: "mailto:mason@masoncooley.com"
+
+  # ---------- Footer ----------
+  footer:
+    recentPosts:
+      path: "write-ups"
+      count: 3
+      title: "Recent Posts"
+      enable: true
+      disableFeaturedImage: false
+    socialNetworks:
+      github: "https://github.com/masoncooley/"
+      linkedin: "https://www.linkedin.com/in/mason-cooley-/"
+
+  # ---------- List and single pages ----------
+  listPages:
+    disableFeaturedImage: false
+
+  singlePages:
+    socialShare: false
+    readTime:
+      enable: true
+      content: "min read"
+    scrollprogress:
+      enable: true
+    tags:
+      openInNewTab: true
