@@ -33,6 +33,7 @@ params:
   useBootstrapCDN: false
   mathjax: false
   animate: true
+  customCSS: true
 
   navbar:
     align: "ms-auto"

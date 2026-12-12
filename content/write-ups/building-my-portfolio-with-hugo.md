@@ -15,6 +15,8 @@ I wanted my portfolio to be more than a page of links, so I built it the way I'd
 - **Cloudflare** for DNS and security rules
 - **Git/GitHub** for version control, with **GitHub Actions** building the site
 
+---
+
 ## Installing Hugo
 
 > I originally installed Hugo on my Ubuntu VPS, but I later migrated it to my local machine (covered later)
@@ -391,6 +393,7 @@ ls /var/www/portfolio
 ```
 
 My built site files appear after the `ls` and I can even go to my public domain and see them:
+
 ![Successful display of public portfolio](/images/portfolio-writeup/new_portfolio_homepage.png)
 
 Create a scheduled cronjob as the `deploy` user to execute the pull script every 2 mins, so changes go live within a couple of minutes of a push:
@@ -411,8 +414,34 @@ Here's the entire workflow from edit to published changes:
 </video>
 
 And you can see the change reflected on the public website:
+
 ![Successful GitHub Action Test](/images/portfolio-writeup/successful_gh_action_test.png)
 
+--- 
+
+
+## Allowing Certain Bot Traffic
+*(Updated 12/12/26)*
+
+I kept getting this error when I tried to add my portfolio website as a Featured post on my LinkedIn page:
+
+![LinkedIn Error](/images/portfolio-writeup/linkedin_error.png)
+
+I had a good feeling my Cloudflare rules were blocking LinkedIn from viewing my page, so I looked in **Security > Analytics > Events** 
+
+![Cloudflare log of LinkedIn being blocked](/images/portfolio-writeup/cloudflare_blocking_linkedin.png)
+
+To fix this, I made an edit to the `Block known bots` security rule I have set up for the `masoncooley.com` domain:
+
+![New Cloudflare security rule](/images/portfolio-writeup/NEW_block_known_bots_cf_rule.png)
+
+This covers both the LinkedIn bot (Page Preview category) and search engine bots, allowing my page to appear in search results.
+
+I even discovered a [LinkedIn Post Inspector Tool](https://www.linkedin.com/post-inspector/) that allows me to view site metadata in the same way the LinkedIn bot does: 
+
+![LinkedIn post inspector](/images/portfolio-writeup/linkedin_post_inspector.png)
+
+---
 
 ## What I Learned
 
